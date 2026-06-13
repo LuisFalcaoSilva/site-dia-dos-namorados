@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nossa História</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:'Inter',sans-serif;
+  background:#121212;
+  color:white;
+}
+
+.slider{
+  display:flex;
+  width:800vw; 
+  height:100vh;
+  transition:transform 1.2s cubic-bezier(0.77,0,0.175,1);
+}
+
+.slide{
+  width:100vw;
+  height:100vh;
+  flex-shrink:0;
+  position:relative;
+  overflow-x:hidden;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+}
+
+/* ======================================================= */
+/* PÁGINA 1: DEGRADÊ VERDE E ROXO PREMIUM */
+/* ======================================================= */
+.spotify-purple-green-hero {
+  background: linear-gradient(135deg, #0f2b1d 0%, #1e0f33 50%, #121212 100%);
+}
+
+/* ======================================================= */
+/* DESIGN DO SPOTIFY INTEGRADO À PÁGINA 2 */
+/* ======================================================= */
+.transicao-musicas{
+  background:#0a0a0a;
+  overflow:hidden;
+}
+
+.spotify-waves {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 5;
+}
+.waves-top { top: 5%; }
+.waves-bottom { bottom: 15%; }
+
+.wave-bar {
+  width: 4px;
+  height: 25px;
+  background: #1db954;
+  border-radius: 2px;
+  animation: bounceBar 0.5s ease-in-out infinite alternate;
+}
+.wave-bar:nth-child(2n) { animation-duration: 0.3s; }
+.wave-bar:nth-child(3n) { animation-duration: 0.6s; }
+.wave-bar:nth-child(4n) { animation-duration: 0.4s; }
+
+@keyframes bounceBar {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.3); }
+}
+
+.spotify-progress-container {
+  position: absolute;
+  bottom: 60px;
+  width: 75%;
+  max-width: 350px;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  z-index: 15;
+}
+.spotify-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #1db954;
+  border-radius: 2px;
+}
+.run-progress {
+  animation: loadProgress 7.5s linear forwards;
+}
+@keyframes loadProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* ======================================================= */
+/* TELA DO RELÓGIO GIGANTE (ANTES DO CONTADOR) */
+/* ======================================================= */
+.transicao-relogio {
+  background: #06050a;
+  overflow: hidden;
+}
+
+.clock-storm-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.time-element {
+  position: absolute;
+  font-weight: 900;
+  white-space: nowrap;
+  opacity: 0.8;
+  animation: rushToLeft var(--speed) linear infinite;
+}
+
+@keyframes rushToLeft {
+  0% { transform: translateX(110vw) translateY(0) scale(var(--scale)) rotate(0deg); }
+  100% { transform: translateX(-60vw) translateY(var(--drift-y)) scale(var(--scale)) rotate(var(--rot)); }
+}
+
+.big-clock-wrapper {
+  width: 280px;
+  height: 280px;
+  border: 8px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 0 50px rgba(176, 38, 255, 0.4), 0 0 30px rgba(29, 185, 84, 0.4), inset 0 0 30px rgba(0,0,0,0.8);
+  background: rgba(10, 10, 12, 0.75);
+  backdrop-filter: blur(8px);
+  margin-top: 20px;
+}
+
+.big-clock-wrapper::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #00ff88;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.clock-hand {
+  position: absolute;
+  background: white;
+  border-radius: 6px;
+  transform-origin: bottom center;
+  bottom: 50%;
+  left: calc(50% - 3px);
+}
+
+.ch-hour {
+  width: 6px;
+  height: 80px;
+  background: linear-gradient(to top, white, #b026ff);
+  animation: clockSpin 1.2s linear infinite;
+}
+
+.ch-minute {
+  width: 4px;
+  height: 115px;
+  background: linear-gradient(to top, #1db954, #00ff88);
+  animation: clockSpin 0.1s linear infinite;
+}
+
+@keyframes clockSpin {
+  100% { transform: rotate(360deg); }
+}
+
+.txt-tempo-transicao {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 900;
+  z-index: 5;
+  max-width: 800px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* ======================================================= */
+/* PÁGINA DO CONTADOR ESTILIZADA (ROXO E VERDE) */
+/* ======================================================= */
+.stats {
+  background: linear-gradient(145deg, #130921 0%, #08120e 60%, #050505 100%);
+}
+.stats-graphics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sound-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(30, 215, 96, 0.15);
+  border-radius: 50%;
+  animation: pulseCircle 4s linear infinite;
+}
+.sc1 { width: 300px; height: 300px; }
+.sc2 { width: 500px; height: 500px; animation-delay: 1.5s; border-color: rgba(176, 38, 255, 0.15); }
+.sc3 { width: 700px; height: 700px; animation-delay: 3s; }
+
+@keyframes pulseCircle {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+}
+
+/* ======================================================= */
+
+.inicio{
+  background: linear-gradient(125deg, #0d0814, #120924, #05141c, #050505);
+  background-size: 400% 400%;
+  animation: gradientGlow 12s ease infinite;
+}
+
+@keyframes gradientGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.inicio::before, .inicio::after {
+  content:""; position:absolute; width:300px; height:300px; border-radius:50%; filter:blur(100px); pointer-events: none;
+}
+.inicio::before { background: #00e5ff; opacity: 0.15; top:-150px; right:-150px; }
+.inicio::after { background: #b026ff; opacity: 0.15; bottom:-150px; left:-150px; }
+
+.favorita{ background:black; padding:0; }
+.final{ background:linear-gradient(135deg,#120018,#0a0a0a,#1f1230); }
+
+h1{
+  font-size:clamp(2.5rem, 8vw, 6rem);
+  line-height:.95;
+  font-weight:900;
+  margin-bottom:20px;
+  z-index:2;
+  letter-spacing: -1.5px;
+}
+
+p{
+  max-width:700px;
+  line-height:1.6;
+  opacity:.9;
+  color:#ddd;
+  z-index:2;
+  font-size:clamp(1rem,1.8vw,1.3rem);
+  padding: 0 10px;
+}
+
+.btn, .play-btn, .mini-play, .reviver-btn{
+  position:relative;
+  overflow:hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border .25s ease;
+}
+.btn:hover, .play-btn:hover, .mini-play:hover, .reviver-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+
+.btn::before, .play-btn::before, .mini-play::before, .reviver-btn::before{
+  content:""; position:absolute; inset:-2px; border-radius:inherit; padding:2px;
+  background: linear-gradient(135deg, #00ff88, #00e5ff, #b026ff, #00ff88);
+  background-size:300% 300%; animation:neonFlow 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; pointer-events:none;
+}
+.btn:hover::before, .play-btn:hover::before, .mini-play:hover::before, .reviver-btn:hover::before{ opacity:1; }
+
+.btn:hover, .play-btn:hover, .mini-play:hover, .reviver-btn:hover{
+  box-shadow: 0 0 12px rgba(0,255,136,.7), 0 0 25px rgba(176,38,255,.45), 0 0 40px rgba(0,229,255,.25);
+}
+
+@keyframes neonFlow{ 0%{background-position:0% 50%;} 100%{background-position:300% 50%;} }
+
+.btn{
+  margin-top:25px; padding:16px 44px; border:none; border-radius:999px; background:#171717;
+  color:white; font-weight:900; cursor:pointer; z-index:3; border:1px solid rgba(255,255,255,.08);
+}
+
+.play-btn{
+  width:76px; height:76px; border-radius:50%; border:none; background:#1db954;
+  display:flex; justify-content:center; align-items:center; margin-top:35px; cursor:pointer; z-index:2;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.triangle{
+  width:0; height:0; border-top:12px solid transparent; border-bottom:12px solid transparent;
+  border-left:20px solid black; margin-left:5px;
+}
+
+.music-bg-container {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 1;
+}
+
+.floating-track {
+  position: absolute; font-weight: 800; white-space: nowrap; font-family: 'Inter', sans-serif; opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: chaoticExplosion 3.2s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+@keyframes chaoticExplosion {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.1) rotate(0deg); filter: blur(12px); }
+  15% { opacity: var(--target-opacity, 0.4); filter: blur(0px); }
+  85% { opacity: var(--target-opacity, 0.4); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--move-x)), calc(-50% + var(--move-y))) scale(var(--target-scale, 1)) rotate(var(--rot)); filter: blur(2px); }
+}
+
+.txt-transicao {
+  font-size: clamp(1.8rem, 5.5vw, 3.8rem); font-weight: 900; max-width: 850px; line-height: 1.15;
+  padding: 15px 24px; z-index: 10; opacity: 0; 
+  background: rgba(10, 10, 10, 0.4); backdrop-filter: blur(2px); border-radius: 16px;
+  text-shadow: 0 0 20px rgba(0,0,0,0.9);
+  animation: revealTransitionText 7.2s forwards cubic-bezier(0.25, 1, 0.5, 1); animation-delay: 0.5s;
+}
+
+@keyframes revealTransitionText {
+  0% { opacity: 0; transform: scale(0.92); filter: blur(8px); }
+  12%, 88% { opacity: 1; transform: scale(1); filter: blur(0px); }
+  100% { opacity: 0; transform: scale(1.04); filter: blur(6px); }
+}
+
+.spotify-card{
+  width:100%; max-width:340px; padding:20px; border-radius:24px; background:#121212; z-index:2;
+  animation:cardFloat 5s ease-in-out infinite; margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes cardFloat{ 0%{transform:translateY(0px);} 50%{transform:translateY(-10px);} 100%{transform:translateY(0px);} }
+
+.album-cover{ width:100%; height:auto; aspect-ratio: 1 / 1; border-radius:14px; object-fit:cover; object-position:center 20%; }
+.music-info{ margin-top:16px; text-align:left; position: relative; }
+.playing{ font-size:.65rem; letter-spacing:2px; opacity:.6; font-weight:700; color: #1db954; display: block; margin-bottom: 4px; }
+.song-title{ font-size:1.8rem; font-weight:900; color: white; margin-bottom: 2px; }
+.artist-name{ font-size:1.1rem; opacity:.7; font-weight:500; color: #ddd; margin-bottom: 15px; }
+
+.card-progress-wrapper { width: 100%; margin-bottom: 15px; }
+.card-progress-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; position: relative; }
+.card-progress-fill { width: 35%; height: 100%; background: #1db954; border-radius: 2px; }
+.card-time-info { display: flex; justify-content: space-between; font-size: 0.7rem; opacity: 0.5; margin-top: 6px; font-weight: 600; }
+
+.spotify-controls { display: flex; justify-content: space-between; align-items: center; padding: 0 10px; margin-bottom: 10px; }
+.control-svg { fill: white; opacity: 0.7; cursor: pointer; transition: opacity 0.2s, transform 0.2s; }
+.control-svg:hover { opacity: 1; transform: scale(1.05); }
+.control-svg.active { fill: #1db954; opacity: 1; }
+
+.mini-play{
+  width: 52px; height: 52px; border-radius: 50%; background: white; border: none;
+  display: flex; justify-content: center; align-items: center; cursor: pointer; transition: transform 0.2s;
+}
+.mini-play:hover { transform: scale(1.06); }
+.mini-play .triangle { border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 14px solid black; margin-left: 4px; }
+
+.spotify-device-info {
+  display: flex; align-items: center; gap: 6px; font-size: 0.65rem; font-weight: 700; color: #1db954; letter-spacing: 1px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;
+}
+
+.memory-rain{ position:absolute; inset:0; overflow:hidden; background:black; z-index:30; }
+.rain-title{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:85%; z-index:40;
+  text-align:center; font-size:clamp(2rem, 6vw, 5rem); line-height:.95; animation:titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse{ 0%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-50%) scale(1.03);} 100%{transform:translate(-50%,-50%) scale(1);} }
+
+.rain-container{ position:absolute; inset:0; overflow:hidden; }
+.rain-photo{
+  position:absolute; top:-300px; width:100px; height:140px; border-radius:12px; object-fit:cover;
+  animation:fallPhoto linear forwards; box-shadow:0 15px 30px rgba(0,0,0,.6);
+}
+
+@keyframes fallPhoto{
+  0%{ transform:translateY(-300px) rotate(var(--rot)); opacity:0; }
+  10%{opacity:1;}
+  100%{ transform:translateY(130vh) rotate(calc(var(--rot) + 10deg)); opacity:1; }
+}
+
+.gallery-wrapper{
+  position:absolute; inset:0; overflow-y:auto; padding:60px 16px 60px; opacity:0; transform:translateY(100vh);
+  transition:opacity 1.2s ease, transform 1.2s cubic-bezier(0.77,0,0.175,1);
+}
+.gallery-wrapper.show{ opacity:1; transform:translateY(0); }
+.gallery-title{ font-size:clamp(1.8rem, 4vw, 3.5rem); margin-bottom:30px; line-height:1.2; max-width:900px; margin-left:auto; margin-right:auto; }
+
+.gallery{ width:100%; max-width:1200px; margin:auto; display:grid; grid-template-columns: repeat(1, 1fr); gap:16px; }
+.frame{ width:100%; height:300px; overflow:hidden; border-radius:18px; position:relative; background:black; transform:translateY(40px); opacity:0; animation:revealPhoto 1s forwards; }
+
+@keyframes revealPhoto{ to{opacity:1; transform:translateY(0);} }
+.gallery img{ width:100%; height:100%; object-fit:cover; border-radius:18px; transition:transform .8s ease; }
+.gallery img:hover{transform:scale(1.04);}
+.img8{ object-fit:contain !important; background:black; transform:scale(1.05); }
+
+.numero{ font-size:clamp(2rem, 6.5vw, 4.8rem); font-weight:900; margin-top:20px; letter-spacing: -1px; z-index: 5; color: #1db954; text-shadow: 0 0 20px rgba(29, 185, 84, 0.3); }
+.reviver-btn{ margin-top:30px; padding:16px 40px; border:none; border-radius:999px; background:#1db954; color:white; font-weight:900; cursor:pointer; }
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; justify-content:center; align-items:center; z-index:999; padding: 20px; }
+
+/* ======================================================= */
+/* CARD RETROSPECTIVA INTEGRADO TOTALMENTE AO TEMA DO SITE */
+/* ======================================================= */
+.spotify-wrap-card{ 
+  width:360px; 
+  /* Fundo Dinâmico Idêntico ao do Site */
+  background: linear-gradient(125deg, #0d0814, #120924, #05141c, #050505);
+  background-size: 400% 400%;
+  animation: gradientGlow 12s ease infinite;
+  
+  /* Borda Gradiente Neon ativa e pulsante nas laterais */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(0, 255, 136, 0.15), 0 0 50px rgba(176, 38, 255, 0.15);
+  border-radius: 24px; 
+  overflow:hidden; 
+  color:white;
+  position:relative; 
+  padding-bottom:20px; 
+  flex-shrink: 0; 
+}
+
+/* Inclusão dos efeitos de luz difusa das pontas do site dentro do próprio card */
+.spotify-wrap-card::before, .spotify-wrap-card::after {
+  content:""; position:absolute; width:140px; height:140px; border-radius:50%; filter:blur(50px); pointer-events: none; z-index: 0;
+}
+.spotify-wrap-card::before { background: #00e5ff; opacity: 0.12; top:-40px; right:-40px; }
+.spotify-wrap-card::after { background: #b026ff; opacity: 0.12; bottom:-40px; left:-40px; }
+
+/* Estilizações internas do Card mantendo elementos gráficos originais */
+.wrap-top { position:relative; width:100%; height:320px; overflow:hidden; z-index: 1; }
+
+.yellow-side { 
+  position:absolute; left:0; top:0; width:85px; height:100%; 
+  background:#b026ff; /* Roxo Premium do Tema */
+  z-index:1; 
+}
+.checker {
+  position:absolute; right:0; top:0; width:90px; height:100%;
+  background: linear-gradient(45deg,#1db954 25%,transparent 25%), linear-gradient(-45deg,#1db954 25%,transparent 25%), linear-gradient(45deg,transparent 75%,#1db954 75%), linear-gradient(-45deg,transparent 75%,#1db954 75%);
+  background-size:30px 30px; background-position:0 0,0 15px,15px -15px,-15px 0; 
+  opacity: 0.85;
+  z-index:1; /* Elemento quadriculado em Verde */
+}
+.wrap-photo { position:absolute; inset:18px; width:calc(100% - 36px); height:calc(100% - 36px); object-fit:cover; border:8px solid #14121a; z-index:2; border-radius: 8px; }
+
+.wrap-content { display:flex; justify-content:space-between; gap:15px; padding:20px; position: relative; z-index: 2; }
+.wrap-column h4 { margin-bottom:8px; font-size: 0.95rem; color: #1db954; font-weight: 700; }
+.wrap-column ol { padding-left:16px; line-height:1.5; font-size:.8rem; color: #e0e0e0; }
+
+.wrap-footer { display:flex; justify-content:space-between; padding:0 20px; margin-top:10px; position: relative; z-index: 2; }
+.mini-title { font-size:.65rem; opacity:.5; text-transform:uppercase; color: #fff; letter-spacing: 0.5px; }
+.wrap-footer h2 { font-size:1.5rem; margin-top:4px; color: #b026ff; font-weight: 900; }
+
+/* Elementos gráficos de ondas/anéis de som em miniatura integrados ao fundo do card */
+.card-mini-graphic {
+  position: absolute; border: 1px dashed rgba(30, 215, 96, 0.1); border-radius: 50%; pointer-events: none; z-index: 1;
+}
+.cmg1 { width: 140px; height: 140px; bottom: 80px; left: 50%; transform: translateX(-50%); }
+
+.spotify-footer { display:flex; align-items:center; gap:10px; margin-top:25px; padding:0 20px; font-weight:900; font-size:.8rem; color: #1db954; letter-spacing: 0.5px; position: relative; z-index: 2; }
+.spotify-circle { width:24px; height:24px; border-radius:50%; background:#1db954; }
+
+.share-btn {
+  display:block; margin:24px auto 0; padding:14px 36px; border:none; border-radius:999px; 
+  background:#1db954; color:white; font-weight:900; font-size:.85rem; cursor:pointer; letter-spacing:1px;
+  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; z-index: 2;
+}
+.share-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29, 185, 84, 0.6); }
+.share-btn:disabled { opacity:.5; cursor:default; }
+
+@media(min-width:550px){ .gallery{grid-template-columns:repeat(2,1fr);} .frame{height:380px;} }
+@media(min-width:900px){ .gallery{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:380px) { .spotify-wrap-card {transform: scale(0.85);} }
+
+.close-card{ position:absolute; top:12px; right:12px; width:34px; height:34px; border:none; border-radius:50%; background:rgba(255,255,255,0.1); color:white; cursor:pointer; z-index:999; backdrop-filter: blur(4px); }
+
+</style>
+</head>
+<body>
+
+<audio id="audio1" src="audio1.mp3" loop></audio>
+
+<div class="slider" id="slider">
+
+  <!-- PÁGINA 1 -->
+  <section class="slide spotify-purple-green-hero">
+    <h1>Nossa História</h1>
+    <p>Quase dois anos de memórias que eu não trocaria por nada.</p>
+    <button class="play-btn" onclick="nextSlide()">
+      <span class="triangle"></span>
+    </button>
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <section class="slide transicao-musicas">
+    <div class="spotify-waves waves-top">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+    <div class="music-bg-container" id="musicBgContainer"></div>
+    <h2 class="txt-transicao">Várias músicas poderiam nos descrever, mas tem uma que nos define muito bem.</h2>
+    <div class="spotify-waves waves-bottom">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+    <div class="spotify-progress-container">
+      <div class="spotify-progress-bar" id="spotifyProgressBar"></div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 3 (CARD) -->
+  <section class="slide inicio">
+    <div class="spotify-card">
+      <img src="eueela1.jpg" class="album-cover">
+      <div class="music-info">
+        <span class="playing">TOCANDO AGORA</span>
+        <div class="song-title">Heaven</div>
+        <div class="artist-name">Bryan Adams</div>
+        <div class="card-progress-wrapper">
+          <div class="card-progress-bar">
+            <div class="card-progress-fill"></div>
+          </div>
+          <div class="card-time-info">
+            <span>0:45</span>
+            <span>3:55</span>
+          </div>
+        </div>
+        <div class="spotify-controls">
+          <svg class="control-svg active" width="20" height="20" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4H2v2h2.59l5.18 5.17-1.42 1.41-4.6-4.59H2v2h1.17l5.18 5.17 1.42-1.41zM22 4h-4.17l2.59 2.59L4 22H2v-2h1.17L19.59 6H16V4h6zm0 14h-6v2h4.17l-2.59 2.59 1.42 1.41L22 20v-2z"/></svg>
+          <svg class="control-svg" width="22" height="22" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          <button class="mini-play">
+            <span class="triangle"></span>
+          </button>
+          <svg class="control-svg" width="22" height="22" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm9-12v12h2V6z"/></svg>
+          <svg class="control-svg active" width="20" height="20" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v3h12v-6h-2v4z"/></svg>
+        </div>
+        <div class="spotify-device-info">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#1db954"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          <span>CONECTADO EM: SEU CORAÇÃO</span>
+        </div>
+      </div>
+    </div>
+    <p>Nos define muito bem.</p>
+    <button class="btn" onclick="nextSlide()">Próximo</button>
+  </section>
+
+  <!-- PÁGINA 4: TRANSIÇÃO DO RELÓGIO GIGANTE -->
+  <section class="slide transicao-relogio">
+    <div class="clock-storm-container" id="clockStormContainer"></div>
+    <h2 class="txt-tempo-transicao">Consegue dimensionar a quantidade de tempo que já se passou?</h2>
+    <div class="big-clock-wrapper">
+      <div class="clock-hand ch-hour"></div>
+      <div class="clock-hand ch-minute"></div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 5: CONTADOR -->
+  <section class="slide stats">
+    <div class="stats-graphics">
+      <div class="sound-circle sc1"></div>
+      <div class="sound-circle sc2"></div>
+      <div class="sound-circle sc3"></div>
+    </div>
+    <h1 style="position: relative; z-index: 5;">Tempo juntos</h1>
+    <div class="numero" id="contador">0d 0h 0m 0s</div>
+    <p style="position: relative; z-index: 5; margin-top: 15px; opacity: 0.7;">desde 12 de outubro de 2024 às 07:00.</p>
+    <button class="btn" onclick="nextSlide()">Próximo</button>
+  </section>
+
+  <!-- PÁGINA 6: GALERIA -->
+  <section class="slide favorita">
+    <div class="memory-rain" id="memoryRain">
+      <h1 class="rain-title">Foram muitas memórias nesses anos...</h1>
+      <div class="rain-container" id="rainContainer"></div>
+    </div>
+    <div class="gallery-wrapper" id="galleryWrapper">
+      <h1 class="gallery-title">E cada foto guarda um pedaço da nossa história.</h1>
+      <div class="gallery">
+        <div class="frame"><img src="./fotos/imagem1.jpg" style="object-position:center 80%"></div>
+        <div class="frame"><img src="./fotos/imagem2.jpg" style="object-position:center 10%"></div>
+        <div class="frame"><img src="./fotos/imagem3.jpg" style="object-position:center 80%"></div>
+        <div class="frame"><img src="./fotos/imagem4.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem5.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem6.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem7.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem8.jpg" class="img8" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem9.jpg" style="object-position:center 8%"></div>
+        <div class="frame"><img src="./fotos/imagem10.jpg" style="object-position:center 15%"></div>
+        <div class="frame"><img src="./fotos/imagem11.jpg" style="object-position:center 50%"></div>
+        <div class="frame"><img src="./fotos/imagem12.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem13.jpg" style="object-position:center 25%"></div>
+        <div class="frame"><img src="./fotos/imagem14.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem15.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem16.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem17.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem18.jpg" style="object-position:center 5%"></div>
+        <div class="frame"><img src="./fotos/imagem19.jpg" style="object-position:center 50%"></div>
+        <div class="frame"><img src="./fotos/imagem20.jpg" style="object-position:center 15%"></div>
+        <div class="frame"><img src="./fotos/imagem21.jpg" style="object-position:center 9%"></div>
+        <div class="frame"><img src="./fotos/imagem22.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem23.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem24.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem25.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem26.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem27.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem28.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem29.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem30.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem31.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem32.jpg" style="object-position:center 50%"></div>
+        <div class="frame"><img src="./fotos/imagem33.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem34.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem35.jpg" style="object-position:center 20%"></div>
+        <div class="frame"><img src="./fotos/imagem36.jpg" style="object-position:center 5%"></div>
+      </div>
+      <button class="btn" onclick="nextSlide()" style="margin-bottom: 40px;">Continuar</button>
+    </div>
+  </section>
+
+  <!-- PÁGINA 7: FINAL -->
+  <section class="slide final">
+    <h1>E isso é só o começo.</h1>
+    <p>Obrigado por fazer parte da minha história favorita.</p>
+    <button class="reviver-btn" onclick="openCard()">REVIVER</button>
+  </section>
+
+</div>
+
+<!-- CARD RETROSPECTIVA -->
+<div class="overlay" id="overlay">
+  <div class="spotify-wrap-card" id="spotifyWrapCard">
+    <button class="close-card" onclick="closeCard()">✕</button>
+    <div class="wrap-top">
+      <div class="yellow-side"></div>
+      <img src="./fotos/imagem4.jpg" class="wrap-photo">
+      <div class="checker"></div>
+    </div>
+    
+    <!-- Anel gráfico decorativo do tema incorporado internamente -->
+    <div class="card-mini-graphic cmg1"></div>
+    
+    <div class="wrap-content">
+      <div class="wrap-column">
+        <h4>Top Memórias</h4>
+        <ol>
+          <li>Nosso primeiro rolê</li>
+          <li>Seus abraços</li>
+          <li>Nossas fotos</li>
+          <li>As calls até tarde</li>
+          <li>Os momentos bobos</li>
+        </ol>
+      </div>
+      <div class="wrap-column">
+        <h4>Top Momentos</h4>
+        <ol>
+          <li>Quando te conheci</li>
+          <li>Primeiro beijo</li>
+          <li>Noite de filmes</li>
+          <li>Nossas viagens</li>
+          <li>Você 💚</li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap-footer">
+      <div>
+        <span class="mini-title">Tempo juntos</span>
+        <h2 id="cardTempo">0 dias</h2>
+      </div>
+      <div>
+        <span class="mini-title">Meu gênero favorito</span>
+        <h2>Você</h2>
+      </div>
+    </div>
+    <div class="spotify-footer">
+      <div class="spotify-circle"></div>
+      <span>NOSSARETROSPECTIVA.COM</span>
+    </div>
+    <button class="share-btn" id="shareBtn" onclick="shareCard()">✦ COMPARTILHAR</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const slider = document.getElementById("slider");
+
+function nextSlide(){
+  currentSlide++;
+  if(currentSlide > 6){currentSlide = 6;}
+  slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+
+  if(currentSlide === 1){
+    document.getElementById("spotifyProgressBar").classList.add("run-progress");
+    startMusicSpiral();
+  }
+  
+  if(currentSlide === 2){
+    const audio = document.getElementById("audio1");
+    audio.play().catch(()=>{});
+  }
+
+  if(currentSlide === 3){
+    startClockStorm();
+    setTimeout(() => {
+      nextSlide(); 
+    }, 3500); 
+  }
+  
+  if(currentSlide === 5){
+    startMemoryRain();
+  }
+}
+
+function startClockStorm() {
+  const container = document.getElementById("clockStormContainer");
+  container.innerHTML = "";
+
+  const timeElementsPool = [
+    "⏳", "⏰", "⏱️", "00:00", "11:11", "23:59", "💚", "💜", "✨",
+    "SEC", "MIN", "HRS", "DAYS", "TIME", "⚡", "♾️", "•", "—"
+  ];
+
+  let count = 0;
+  const stormInterval = setInterval(() => {
+    if(count > 110) {
+      clearInterval(stormInterval);
+      return;
+    }
+
+    const el = document.createElement("div");
+    el.className = "time-element";
+    el.innerText = timeElementsPool[Math.floor(Math.random() * timeElementsPool.length)];
+
+    const colors = ["#1db954", "#b026ff", "#00ff88", "#bf5fff", "#ffffff"];
+    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+    
+    el.style.top = Math.random() * 95 + "%";
+    el.style.fontSize = (0.8 + Math.random() * 2) + "rem";
+    
+    el.style.setProperty("--speed", (0.25 + Math.random() * 0.45) + "s");
+    el.style.setProperty("--scale", 0.5 + Math.random() * 1.5);
+    el.style.setProperty("--drift-y", (Math.random() * 200 - 100) + "px");
+    el.style.setProperty("--rot", (Math.random() * 360) + "deg");
+
+    if(Math.random() > 0.4) {
+      el.style.textShadow = `0 0 10px ${el.style.color}`;
+    }
+
+    container.appendChild(el);
+    count++;
+  }, 30); 
+}
+
+const listaMusicas = [
+  "Perfect", "All of Me", "A Thousand Years", "My Girl", "Your Song", "Yellow", 
+  "De Janeiro a Janeiro", "Just the Way You Are", "Can't Help Falling in Love", 
+  "Thinking Out Loud", "Close to You", "Stand by Me", "Fly Me to the Moon", 
+  "I Don't Want to Miss a Thing", "Everything", "Make You Feel My Love", 
+  "My Universe", "Photograph", "All My Love", "With You", "Always", "Halo",
+  "Lucky", "I'm Yours", "Amor I Love You", "Partilhar", "Meu Abrigo", "Saturno",
+  "Velha Infância", "Dia Branco", "Ouvi Dizer", "Coisa Linda", "Pra Você Guardei O Amor"
+];
+
+let spiralInterval = null;
+
+function startMusicSpiral() {
+  const container = document.getElementById("musicBgContainer");
+  container.innerHTML = ""; 
+
+  let counter = 0;
+  spiralInterval = setInterval(() => {
+    if(counter > 130) { 
+      clearInterval(spiralInterval);
+      return;
+    }
+
+    const span = document.createElement("span");
+    span.className = "floating-track";
+    
+    if (Math.random() > 0.85) {
+      span.innerText = Math.random() > 0.5 ? "💚" : "🔀";
+    } else {
+      span.innerText = listaMusicas[Math.floor(Math.random() * listaMusicas.length)];
+    }
+
+    const startX = 20 + Math.random() * 60; 
+    const startY = 20 + Math.random() * 60;
+
+    const moveX = (Math.random() * 900 - 450) + "px";
+    const moveY = (Math.random() * 900 - 450) + "px";
+    
+    const opacity = 0.08 + Math.random() * 0.3;
+    const scale = 0.6 + Math.random() * 1.6;
+    const rot = (Math.random() * 90 - 45) + "deg";
+    const colors = ["#fff", "#b026ff", "#1db954", "#00e5ff", "#ff7ebb"];
+    
+    span.style.color = colors[Math.floor(Math.random() * colors.length)];
+    span.style.left = startX + "%";
+    span.style.top = startY + "%";
+    span.style.fontSize = (0.75 + Math.random() * 1.5) + "rem";
+    
+    span.style.setProperty("--move-x", moveX);
+    span.style.setProperty("--move-y", moveY);
+    span.style.setProperty("--target-opacity", opacity);
+    span.style.setProperty("--target-scale", scale);
+    span.style.setProperty("--rot", rot);
+    
+    span.style.animationDuration = (2.0 + Math.random() * 1.8) + "s";
+
+    container.appendChild(span);
+    counter++;
+  }, 45); 
+
+  setTimeout(() => {
+    clearInterval(spiralInterval);
+    nextSlide();
+  }, 8000);
+}
+
+const startDate = new Date("2024-10-12T07:00:00");
+
+function updateCounter(){
+  const now = new Date();
+  let diff = Math.floor((now - startDate) / 1000);
+  const days = Math.floor(diff / (3600 * 24));
+  diff %= (3600 * 24);
+  const hours = Math.floor(diff / 3600);
+  diff %= 3600;
+  const minutes = Math.floor(diff / 60);
+  const seconds = diff % 60;
+
+  document.getElementById("contador").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  document.getElementById("cardTempo").innerText = `${days} dias`;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+function openCard(){document.getElementById("overlay").style.display = "flex";}
+function closeCard(){document.getElementById("overlay").style.display = "none";}
+
+async function shareCard(){
+  const btn = document.getElementById("shareBtn");
+  btn.disabled = true; btn.textContent = "Gerando...";
+  const card = document.getElementById("spotifyWrapCard");
+
+  try {
+    const canvas = await html2canvas(card, { useCORS: true, scale: 2, backgroundColor: null });
+    canvas.toBlob(async (blob) => {
+      if (!blob) { textShareFallback(); return; }
+      const file = new File([blob], "nossa-historia.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({files: [file], title: "Nossa Retrospectiva"}); } catch (e) { if (e.name !== 'AbortError') downloadFallback(blob); }
+      } else { downloadFallback(blob); }
+      resetShareButton(btn);
+    }, "image/png");
+  } catch (error) { await textShareFallback(); resetShareButton(btn); }
+}
+
+async function textShareFallback() {
+  const textoCompartilhar = `Olha a retrospectiva que eu fiz da nossa história! 💚`;
+  const linkSite = window.location.href.startsWith('file') ? 'https://nossaretroespectiva.com' : window.location.href;
+  if (navigator.share) {
+    try { await navigator.share({title: "Nossa História", text: textoCompartilhar, url: linkSite}); } catch (e) { if (e.name !== 'AbortError') alert("Salvo! Ou tire um print do card! ❤️"); }
+  } else { alert("Pronto! Tire um print do seu card e compartilhe! ❤️"); }
+}
+
+function downloadFallback(blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "nossa-historia.png";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function resetShareButton(btn) { btn.disabled = false; btn.textContent = "✦ COMPARTILHAR"; }
+
+const rainContainer = document.getElementById("rainContainer");
+const memoryRain = document.getElementById("memoryRain");
+const galleryWrapper = document.getElementById("galleryWrapper");
+const rainPhotos = [];
+for(let i=1;i<=36;i++){rainPhotos.push(`./fotos/imagem${i}.jpg`);}
+
+let rainStarted = false;
+
+function startMemoryRain(){
+  if(rainStarted) return;
+  rainStarted = true;
+
+  rainPhotos.forEach((photo,index)=>{
+    setTimeout(()=>{
+      const img = document.createElement("img");
+      img.src = photo; img.className = "rain-photo";
+      img.style.left = Math.random() * 85 + "%";
+      img.style.animationDuration = (4 + Math.random() * 3) + "s";
+      img.style.setProperty("--rot", (Math.random()*30 - 15) + "deg");
+      rainContainer.appendChild(img);
+    },index * 120);
+  });
+
+  setTimeout(()=>{
+    memoryRain.style.transition = "opacity 1s ease";
+    memoryRain.style.opacity = "0";
+    galleryWrapper.classList.add("show");
+    setTimeout(()=>{memoryRain.remove();},1000);
+  },6500);
+}
+</script>
+</body>
+</html>
